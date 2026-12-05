@@ -152,6 +152,9 @@ h1 {
 }
 
 .icon-btn {
+  background: transparent;
+  cursor: pointer;
+  line-height: inherit;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -176,6 +179,28 @@ h1 {
   height: 16px;
   flex-shrink: 0;
   color: var(--accent);
+}
+
+#copy-email {
+  width: 6rem;
+  flex-shrink: 0;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+#copy-email.is-copied svg {
+  display: none;
+}
+
+.email-status {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.email-status:empty {
+  display: none;
 }
 
 
