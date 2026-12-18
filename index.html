@@ -80,7 +80,9 @@
         <p class="note"><em>* Equal contribution; &#8224; Corresponding author</em></p>
         <ul class="paper-list">
           <li class="paper-item" id="palo-steer">
-            <img class="paper-thumb" src="images/PaLo-Steer.png" alt="PaLo-Steer framework for constructing safety steering signals" />
+            <button class="paper-thumb" type="button" aria-haspopup="dialog" aria-label="Enlarge PaLo-Steer figure">
+              <img src="images/PaLo-Steer.png" alt="PaLo-Steer figure" />
+            </button>
             <div class="paper-content">
               <p class="paper-venue">ICLR 2027</p>
               <h3>PaLo-Steer: Nuisance-Reduced Signal Construction for Text-to-Image Safety Steering</h3>
@@ -91,7 +93,9 @@
             </div>
           </li>
           <li class="paper-item" id="antiskillbench">
-            <img class="paper-thumb" src="images/AntiSkillBench.png" alt="AntiSkillBench framework overview" />
+            <button class="paper-thumb" type="button" aria-haspopup="dialog" aria-label="Enlarge AntiSkillBench figure">
+              <img src="images/AntiSkillBench.png" alt="AntiSkillBench figure" />
+            </button>
             <div class="paper-content">
               <p class="paper-venue">AAAI 2027</p>
               <h3>When Agents Learn to Be You: Benchmarking Privacy Leakage, Impersonation Risk, and Defenses in Persona Skills</h3>
@@ -104,7 +108,9 @@
             </div>
           </li>
           <li class="paper-item" id="casg">
-            <img class="paper-thumb" src="images/CASG.png" alt="Paper thumbnail" />
+            <button class="paper-thumb" type="button" aria-haspopup="dialog" aria-label="Enlarge CASG figure">
+              <img src="images/CASG.png" alt="CASG figure" />
+            </button>
             <div class="paper-content">
               <p class="paper-venue">CVPR 2026</p>
               <h3>When Safety Collides: Resolving Multi-Category Harmful Conflicts in Text-to-Image Diffusion via Adaptive Safety Guidance</h3>
@@ -116,7 +122,9 @@
             </div>
           </li>
           <li class="paper-item" id="jailntl">
-            <img class="paper-thumb" src="images/JailNTL.png" alt="Paper thumbnail" />
+            <button class="paper-thumb" type="button" aria-haspopup="dialog" aria-label="Enlarge JailNTL figure">
+              <img src="images/JailNTL.png" alt="JailNTL figure" />
+            </button>
             <div class="paper-content">
               <p class="paper-venue">CVPR 2025</p>
               <h3>Jailbreaking the Non-Transferable Barrier via Test-Time Data Disguising</h3>
@@ -128,7 +136,9 @@
             </div>
           </li>
           <li class="paper-item" id="ntlbench">
-            <img class="paper-thumb" src="images/NTLBench.png" alt="Paper thumbnail" />
+            <button class="paper-thumb" type="button" aria-haspopup="dialog" aria-label="Enlarge NTLBench figure">
+              <img src="images/NTLBench.png" alt="NTLBench figure" />
+            </button>
             <div class="paper-content">
               <p class="paper-venue">IJCAI 2025 · Survey Track</p>
               <h3>Toward Robust Non-Transferable Learning: A Survey and Benchmark</h3>
@@ -140,7 +150,9 @@
             </div>
           </li>
           <li class="paper-item" id="vii">
-            <img class="paper-thumb" src="images/VII.png" alt="Paper thumbnail" />
+            <button class="paper-thumb" type="button" aria-haspopup="dialog" aria-label="Enlarge VII figure">
+              <img src="images/VII.png" alt="VII figure" />
+            </button>
             <div class="paper-content">
               <p class="paper-venue">arXiv 2026</p>
               <h3>VII: Visual Instruction Injection for Jailbreaking Image-to-Video Generation Models</h3>
@@ -173,7 +185,40 @@
         </ul>
       </section>
     </main>
+    <dialog id="figure-viewer" aria-label="Publication figure">
+      <button class="figure-close" type="button" aria-label="Close figure" autofocus>&times;</button>
+      <button class="figure-zoom" type="button" aria-label="Zoom in">
+        <img alt="" />
+      </button>
+    </dialog>
     <script>
+      const viewer = document.getElementById('figure-viewer');
+      const zoom = viewer.querySelector('.figure-zoom');
+      const figure = zoom.querySelector('img');
+
+      document.querySelectorAll('.paper-thumb').forEach(button => {
+        button.addEventListener('click', () => {
+          const thumbnail = button.querySelector('img');
+          figure.src = thumbnail.currentSrc || thumbnail.src;
+          viewer.setAttribute('aria-label', thumbnail.alt);
+          zoom.classList.remove('zoomed');
+          zoom.setAttribute('aria-label', 'Zoom in');
+          viewer.showModal();
+          viewer.scrollTo(0, 0);
+        });
+      });
+
+      zoom.addEventListener('click', () => {
+        const enlarged = zoom.classList.toggle('zoomed');
+        zoom.setAttribute('aria-label', enlarged ? 'Zoom out' : 'Zoom in');
+        viewer.scrollTo((viewer.scrollWidth - viewer.clientWidth) / 2,
+                        (viewer.scrollHeight - viewer.clientHeight) / 2);
+      });
+      viewer.querySelector('.figure-close').addEventListener('click', () => viewer.close());
+      viewer.addEventListener('click', event => {
+        if (event.target === viewer) viewer.close();
+      });
+
       const news = document.querySelector('.news .news-list');
       const firstFive = Array.from(news.children).slice(0, 5);
       if (firstFive.length === 5) {

@@ -347,11 +347,80 @@ p {
   align-items: center;
 }
 
-.paper-thumb {
+.paper-thumb,
+#figure-viewer,
+#figure-viewer button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.paper-thumb,
+.figure-zoom {
   display: block;
   flex: none;
+  cursor: zoom-in;
+}
+
+.paper-thumb {
   width: 25%;
-  height: auto;
+}
+
+.paper-thumb img {
+  display: block;
+  width: 100%;
+}
+
+html:has(#figure-viewer[open]) {
+  overflow: hidden;
+}
+
+#figure-viewer[open] {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+#figure-viewer::backdrop {
+  background: rgb(13 27 42 / 84%);
+}
+
+.figure-close {
+  position: fixed;
+  top: 6px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  color: white;
+  font: 32px/1 system-ui;
+  cursor: pointer;
+  z-index: 1;
+  text-shadow: 0 1px 5px #142f49;
+}
+
+.figure-zoom {
+  margin: auto;
+}
+
+.figure-zoom img {
+  display: block;
+  max-width: 94vw;
+  max-height: calc(100dvh - 112px);
+  background: white;
+}
+
+.figure-zoom.zoomed {
+  cursor: zoom-out;
+}
+
+.figure-zoom.zoomed img {
+  max-width: none;
+  max-height: none;
+  min-width: 150vw;
 }
 
 .paper-content {
